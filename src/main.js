@@ -53,8 +53,54 @@ const main = async () => {
 
   viewer.scene.globe.clippingPolygons = clippingPolygons;
 
-  const railDesignOptionA = await Cesium.ITwinData.createTilesetFromIModelId({ iModelId: "95557bd9-0eb4-4fcd-a4aa-963bcb376fa8" });
+  const railDesignOptionA = await Cesium.ITwinData.createTilesetFromIModelId({ iModelId: "95557bd9-0eb4-4fcd-a4aa-963bcb376fa8", changesetId: "ec96295ba0869a14a5b88cbb8339f589f3cf8293" });
   viewer.scene.primitives.add(railDesignOptionA);
+
+  const railDesignOptionB = await Cesium.ITwinData.createTilesetFromIModelId({ iModelId: "95557bd9-0eb4-4fcd-a4aa-963bcb376fa8", changesetId: "18f7dd1082b957730c00be4329254f32e3bda7f4" });
+  viewer.scene.primitives.add(railDesignOptionB);
+
+  function createDesignOptionRadioButtons() {
+    const tutorialInterface = document.getElementById("tutorialInterface");
+
+    const container = document.createElement("div");
+
+    function createRadioButton(id, labelText, checked) {
+      const label = document.createElement("label");
+      const input = document.createElement("input");
+      input.type = "radio";
+      input.name = "designOption";
+      input.id = id;
+      input.checked = checked;
+
+      label.htmlFor = id;
+      label.appendChild(input);
+      label.appendChild(document.createTextNode(labelText));
+
+      return input;
+    }
+
+    const radioBtnOptionA = createRadioButton("designOptionA", "Design Option A", true);
+    const radioBtnOptionB = createRadioButton("designOptionB", "Design Option B", false);
+
+    container.appendChild(radioBtnOptionA.parentNode); // label is parent of input
+    container.appendChild(document.createElement("br"));
+    container.appendChild(radioBtnOptionB.parentNode);
+
+    tutorialInterface.appendChild(container);
+
+    function updateVisibility() {
+      railDesignOptionA.show = radioBtnOptionA.checked;
+      railDesignOptionB.show = radioBtnOptionB.checked;
+    }
+
+    radioBtnOptionA.addEventListener("change", updateVisibility);
+    radioBtnOptionB.addEventListener("change", updateVisibility);
+
+    // Initialize visibility
+    updateVisibility();
+  }
+
+  createDesignOptionRadioButtons();
 
 };
 
