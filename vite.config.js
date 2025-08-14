@@ -9,6 +9,8 @@ export default defineConfig({
   define: {
     // Define relative base path in Cesium for loading assets
     CESIUM_BASE_URL: JSON.stringify(`/${cesiumBaseUrl}`),
+    // Define a Cesium Ion access token used to access pre-uploaded assets
+    CESIUM_ASSET_TOKEN: JSON.stringify("eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiJjNjMwYjhmNi1hZTYzLTRhYTMtYjJmMS0xYmViMDJiMjBjMWIiLCJpZCI6MjU5LCJpYXQiOjE3NTM0MzI4MTh9.Yu5AEae1GEmbYzscttXXli2H6O69Bbq1q1wEgLrovGE"),
   },
   plugins: [
     // Copy Cesium Assets, Widgets, and Workers to a static directory
