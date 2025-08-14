@@ -53,6 +53,9 @@ const main = async () => {
 
   viewer.scene.globe.clippingPolygons = clippingPolygons;
 
+  const railDesignOptionA = await Cesium.ITwinData.createTilesetFromIModelId({ iModelId: "95557bd9-0eb4-4fcd-a4aa-963bcb376fa8" });
+  viewer.scene.primitives.add(railDesignOptionA);
+
 };
 
 main().catch(console.error);
